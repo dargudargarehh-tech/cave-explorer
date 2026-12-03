@@ -52,10 +52,10 @@ window.addEventListener("DOMContentLoaded", () => {
     // CUSTOM IMAGE SLOTS
     // ======================
     const titleImage = new Image();
-    titleImage.src = "https://i.postimg.cc/9FkGYZd6/Gemini-Generated-Image-qx8anfqx8anfqx8a.png";
+    titleImage.src = "https://i.postimg.cc/25db3M4m/Cave-Explorer-Pixel-Title-Screen.png";
 
     const gameOverImage = new Image();
-    gameOverImage.src = "https://i.postimg.cc/Pr0wwhht/Gemini-Generated-Image-8xafco8xafco8xaf.png";
+    gameOverImage.src = "https://i.postimg.cc/8P3rYh1n/Game-Over-in-the-Crystal-Cave.png";
 
     const bgImage = new Image();
     bgImage.src = "https://i.postimg.cc/zXjz6YB0/Gemini-Generated-Image-vvpa8wvvpa8wvvpa.png";
