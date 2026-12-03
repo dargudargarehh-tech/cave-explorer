@@ -60,22 +60,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const bgImage = new Image();
     bgImage.src = "https://i.postimg.cc/zXjz6YB0/Gemini-Generated-Image-vvpa8wvvpa8wvvpa.png";
 
-    // ======================
-    // LEADERBOARD & STATE
-    // ======================
-    let leaderBoard = JSON.parse(localStorage.getItem("caveGameLeaderBoard")) || [1, 1, 1];
-    let started = false;
-    let gameOver = false;
-    
-    let caveCount = 1; 
-    let levelPhase = "PARKOUR"; 
-    let upgradeMessage = "";
-    let upgradeTimer = 0;
-
-    const STEP = 1000 / 60;
-    let last = performance.now();
-    let acc = 0;
-
+   
     // ======================
     // AUDIO 
     // ======================
@@ -227,7 +212,7 @@ window.addEventListener("DOMContentLoaded", () => {
                 if (Math.random() > 0.5 && pw > 100) {
                     basicEnemies.push({ type: "HELMET", x: px + pw/2, y: py - 20, w: 24, h: 20, vx: 2, minX: px, maxX: px + pw, hp: 15, cd: 0 });
                 } else {
-                    basicEnemies.push({ type: "MINI_VAPE", x: px + Math.random()*pw, y: py - 100 - Math.random()*50, w: 20, h: 20, hp: 10, cd: 0, startY: py - 100 });
+                    basicEnemies.push({ type: "MINI_VAPORIZER", x: px + Math.random()*pw, y: py - 100 - Math.random()*50, w: 20, h: 20, hp: 10, cd: 0, startY: py - 100 });
                 }
             }
         }
@@ -750,43 +735,6 @@ if (missionTimer > 0) {
             missionStep = 3;
         }
     }
-
-    // Initialize HUD Canvas
-    let hud = document.getElementById("missionLayer") || document.createElement("canvas");
-    hud.id = "missionLayer";
-    Object.assign(hud.style, { position: "fixed", top: "0", left: "0", width: "100vw", height: "100vh", pointerEvents: "none", zIndex: "999999" });
-    if (!hud.parentElement) document.body.appendChild(hud);
-    const mctx = hud.getContext("2d");
-
-    function draw() {
-        mctx.clearRect(0, 0, hud.width, hud.height);
-        if (window.gameOver) { requestAnimationFrame(draw); return; }
-        
-        mctx.shadowBlur = 6; mctx.shadowColor = "black";
-        mctx.textAlign = "left"; mctx.font = "bold 22px sans-serif"; mctx.fillStyle = "gold";
-        mctx.fillText(`◈ MISSION: ${window.currentMission.title}`, 25, 110);
-        mctx.font = "14px monospace"; mctx.fillStyle = "white";
-        mctx.fillText(`  > ${window.currentMission.task}`, 30, 135);
-
-        if (window.currentMission.timer > 0) {
-            let a = window.currentMission.timer > 60 ? 1 : window.currentMission.timer / 60;
-            mctx.fillStyle = `rgba(0,0,0,${a*0.8})`; mctx.fillRect(0, hud.height*0.35, hud.width, 100);
-            mctx.textAlign = "center"; mctx.fillStyle = `rgba(255,215,0,${a})`;
-            mctx.font = "bold 50px Impact"; mctx.fillText(window.currentMission.title, hud.width/2, hud.height*0.35+45);
-            mctx.font = "18px monospace"; mctx.fillStyle = "white";
-            mctx.fillText(window.currentMission.task, hud.width/2, hud.height*0.35+80);
-            window.currentMission.timer--;
-        }
-        requestAnimationFrame(draw);
-    }
-
-    const res = () => { hud.width = window.innerWidth; hud.height = window.innerHeight; };
-    window.addEventListener("resize", res); res();
-    
-    draw();
-    setInterval(watchProgress, 1000); // Check every second
-})();
-
 
 
 })();
